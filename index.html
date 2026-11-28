@@ -10,7 +10,7 @@
   <meta name="apple-mobile-web-app-title" content="Vince Sites" />
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
-  <title>Vince Sites — GitHub, Dell GB10 &amp; Mac Mini</title>
+  <title>Vince Site Launcher — GitHub, Dell GB10 &amp; Mac Mini</title>
   <style>
     :root {
       color-scheme: dark;
@@ -71,8 +71,8 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(960px 420px at 15% -8%, rgba(231, 190, 104, 0.12), transparent 60%),
-        radial-gradient(760px 380px at 90% 0%, rgba(106, 168, 255, 0.10), transparent 58%),
+        radial-gradient(1080px 460px at 15% -8%, rgba(231, 190, 104, 0.12), transparent 60%),
+        radial-gradient(840px 420px at 90% 0%, rgba(106, 168, 255, 0.10), transparent 58%),
         var(--bg);
       line-height: 1.5;
       overflow-wrap: break-word;
@@ -92,22 +92,17 @@
       outline-offset: 2px;
     }
 
-    h1, h2, h3 {
-      text-wrap: balance;
-    }
-
-    p, li {
-      text-wrap: pretty;
-    }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
 
     .wrap {
-      max-width: 1120px;
+      max-width: 1320px;
       margin: 0 auto;
       padding:
-        max(18px, env(safe-area-inset-top, 0px))
-        max(16px, env(safe-area-inset-right, 0px))
-        max(36px, env(safe-area-inset-bottom, 0px))
-        max(16px, env(safe-area-inset-left, 0px));
+        max(20px, env(safe-area-inset-top, 0px))
+        max(18px, env(safe-area-inset-right, 0px))
+        max(40px, env(safe-area-inset-bottom, 0px))
+        max(18px, env(safe-area-inset-left, 0px));
     }
 
     .topbar {
@@ -115,16 +110,16 @@
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 14px;
-      padding-bottom: 16px;
+      gap: 16px;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--border);
     }
 
     .eyebrow {
       margin: 0 0 4px;
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
       color: var(--gold);
     }
@@ -132,7 +127,7 @@
     h1 {
       margin: 0;
       font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-      font-size: clamp(1.45rem, 4.5vw, 2.05rem);
+      font-size: clamp(1.5rem, 3.8vw, 2.2rem);
       font-weight: 700;
       letter-spacing: -0.01em;
     }
@@ -140,7 +135,43 @@
     .subtitle {
       margin: 6px 0 0;
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
+    }
+
+    .sync-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .stat-pill strong {
+      color: var(--green);
+    }
+
+    .sync-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(231, 190, 104, 0.55);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sync-btn:hover {
+      background: rgba(231, 190, 104, 0.25);
     }
 
     .install-card {
@@ -207,7 +238,7 @@
 
     .machines-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 16px;
       margin-top: 16px;
     }
@@ -500,7 +531,7 @@
       z-index: 1;
       font-weight: 700;
       color: var(--text);
-      min-inline-size: 190px;
+      min-inline-size: 200px;
     }
 
     .table-url {
@@ -557,7 +588,8 @@
       .btn,
       .machine-select,
       .mode-btn,
-      .filter-pill {
+      .filter-pill,
+      .sync-btn {
         border: 1px solid ButtonText;
       }
       .btn.primary {
@@ -570,16 +602,20 @@
   <div class="wrap">
     <header class="topbar">
       <div>
-        <p class="eyebrow">Vince Maguire • Mobile Fleet Portal</p>
+        <p class="eyebrow">Vince Maguire • Synced Mac &amp; iPhone Fleet Portal</p>
         <h1>Vince Site Launcher</h1>
-        <p class="subtitle">Reach your GitHub Pages websites, Dell Pro Max GB10, and Mac Mini from your iPhone.</p>
+        <p class="subtitle">Identical live-synced directory across your Mac Desktop app and iPhone Home Screen app.</p>
+      </div>
+      <div class="sync-cluster">
+        <span id="sync-status" class="stat-pill">Catalog: <strong>23 sites</strong></span>
+        <button type="button" id="btn-sync-now" class="sync-btn">Sync Now</button>
       </div>
     </header>
 
     <aside id="install-card" class="install-card" aria-label="Install on iPhone Home Screen">
       <div class="install-copy">
         <strong>Save as a Full-Screen iPhone App:</strong>
-        <span>In Safari, tap the <strong>Share</strong> icon (square with upward arrow) and choose <strong>Add to Home Screen</strong>.</span>
+        <span>In Safari, tap the <strong>Share</strong> icon and choose <strong>Add to Home Screen</strong>.</span>
       </div>
       <button type="button" id="dismiss-install" class="mode-btn">Dismiss</button>
     </aside>
@@ -595,7 +631,7 @@
       <article class="machine-card">
         <div class="machine-head">
           <h2 class="machine-title">1. GitHub Cloud</h2>
-          <span class="machine-badge">Anywhere • $0/mo</span>
+          <span class="machine-badge">GitHub Free • $0/mo</span>
         </div>
         <div>
           <label class="select-label" for="select-github">Choose a GitHub site</label>
@@ -606,7 +642,7 @@
         <div class="preview-box">
           <div>
             <div class="preview-meta">
-              <span id="scope-github" class="scope-chip anywhere">Anywhere</span>
+              <span id="scope-github" class="scope-chip anywhere">Anywhere (HTTPS)</span>
             </div>
             <a id="preview-url-github" class="preview-url" href="#" target="_blank" rel="noopener"></a>
             <p id="preview-desc-github" class="preview-desc"></p>
@@ -673,7 +709,7 @@
 
     <section class="directory-section" aria-labelledby="dir-heading">
       <div class="dir-toolbar">
-        <h2 id="dir-heading">All Mobile-Reachable Sites</h2>
+        <h2 id="dir-heading">Complete Synced Directory</h2>
         <div class="dir-controls">
           <div class="pill-group" role="group" aria-label="Filter by machine">
             <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All</button>
@@ -689,7 +725,7 @@
 
       <div tabindex="0" role="region" aria-labelledby="dir-caption" class="table-wrapper">
         <table>
-          <caption id="dir-caption">Tap any link to open it in Safari, or add this page to your iPhone Home Screen.</caption>
+          <caption id="dir-caption">Click or tap any link to open it. Both Mac and iPhone share this identical live catalog.</caption>
           <thead>
             <tr>
               <th>Site Name</th>
@@ -705,46 +741,64 @@
   </div>
 
   <script>
-    const SITES = [
-      { machine: "github", machineLabel: "GitHub", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Attention Is All You Need — Prof. Marcus V2", url: "https://vmaguireme-droid.github.io/attention-is-all-you-need-3d-lecture/", desc: "Version 2 1080p Transformer classroom broadcast (7 seamless Acts, 9 animated diagrams, zero within-Act cuts)." },
-      { machine: "github", machineLabel: "GitHub", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Command Craft — macOS & Ubuntu CLI Tutorial", url: "https://vmaguireme-droid.github.io/command-craft-cli-tutorial/", desc: "Six-chapter macOS & Ubuntu CLI tutorial series with timestamped video lessons and captions." },
+    const CLOUD_CATALOG_URL = "https://vmaguireme-droid.github.io/vince-site-launcher/sites.json";
+    const STORAGE_KEY = "vince_sites_catalog_v2";
+    const IS_MAC_BUNDLE = window.location.protocol === "file:";
+
+    const DEFAULT_SITES = [
+      { machine: "github", machineLabel: "GitHub", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Attention Is All You Need — Prof. Marcus V2", url: "https://vmaguireme-droid.github.io/attention-is-all-you-need-3d-lecture/", desc: "Version 2 1080p Transformer classroom broadcast (7 seamless Acts, 9 animated diagrams, zero within-Act cuts, plus v2.0 download)." },
+      { machine: "github", machineLabel: "GitHub", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Command Craft — macOS & Ubuntu CLI Tutorial", url: "https://vmaguireme-droid.github.io/command-craft-cli-tutorial/", desc: "Six-chapter interactive macOS & Ubuntu CLI tutorial series with timestamped video lessons, captions, and quick-reference sheets." },
       { machine: "github", machineLabel: "GitHub", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Burg Hohenzollern — 3D Walking Tour", url: "https://vmaguireme-droid.github.io/burg-hohenzollern-3d-tour/", desc: "Narrated 3D walking tour and cinematic exploration of Burg Hohenzollern castle." },
       { machine: "github", machineLabel: "GitHub", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Neuschwanstein Castle — 3D Interior Tour", url: "https://vmaguireme-droid.github.io/neuschwanstein-3d-tour/", desc: "Cinematic 3D Schloss Neuschwanstein castle and narrated photorealistic interior walking tour." },
       { machine: "github", machineLabel: "GitHub", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Vince's NotebookLM Podcast Feed", url: "https://vmaguireme-droid.github.io/vinces-notebooklm-feed/", desc: "Automated public podcast RSS feed and episode archive for NotebookLM Audio Overviews." },
-      { machine: "github", machineLabel: "GitHub", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "GitHub Account & All Repositories", url: "https://github.com/vmaguireme-droid?tab=repositories", desc: "Full GitHub Free ($0.00/mo) repository list, private repos, and v2.0 Releases." },
+      { machine: "github", machineLabel: "GitHub", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Vince Site Launcher (iPhone & Web Portal)", url: "https://vmaguireme-droid.github.io/vince-site-launcher/", desc: "Unified iPhone PWA and Web Portal keeping Mac Desktop and iPhone destinations automatically synced." },
+      { machine: "github", machineLabel: "GitHub", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "GitHub Account & All Repositories", url: "https://github.com/vmaguireme-droid?tab=repositories", desc: "Full GitHub Free ($0.00/mo) repository list, private repos, GitHub Pages builds, and v2.0 Releases." },
 
       { machine: "dell", machineLabel: "Dell GB10", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Dell Generator Site (Public Domain)", url: "https://dell.vmaguire.com", desc: "Public Cloudflare Tunnel mirror for the Dell Generator research library and 3D viewer hub." },
-      { machine: "dell", machineLabel: "Dell GB10", scope: "lan", scopeLabel: "Home Wi-Fi", name: "Dell Generator Site (Home Wi-Fi)", url: "http://192.168.4.37:8766", desc: "Direct fast home-network connection to the Dell-hosted Generator catalog." },
+      { machine: "dell", machineLabel: "Dell GB10", scope: "lan", scopeLabel: "Home Wi-Fi", name: "Dell Generator Site (Home Wi-Fi / LAN)", url: "http://192.168.4.37:8766", desc: "Direct fast home-network connection to the Dell-hosted Generator catalog." },
       { machine: "dell", machineLabel: "Dell GB10", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Dell GB10 Telemetry Deck (Remote)", url: "https://dell-telemetry.technologyandstuff.com", desc: "Cloudflare Access protected remote view of the Dell GB10 GPU & LLM Telemetry Deck." },
-      { machine: "dell", machineLabel: "Dell GB10", scope: "lan", scopeLabel: "Home Wi-Fi", name: "Dell GB10 Telemetry Deck (Home Wi-Fi)", url: "http://192.168.4.37:8920", desc: "Live GPU, unified memory, temperature, CPU, and local LLM telemetry on home Wi-Fi." },
+      { machine: "dell", machineLabel: "Dell GB10", scope: "lan", scopeLabel: "Home Wi-Fi", name: "Dell GB10 Telemetry Deck (Home Wi-Fi / LAN)", url: "http://192.168.4.37:8920", desc: "Live GPU, unified memory, temperature, CPU, and local LLM telemetry on home Wi-Fi." },
       { machine: "dell", machineLabel: "Dell GB10", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "OpenCode Web UI (Remote)", url: "https://dell.technologyandstuff.com", desc: "Cloudflare Access protected OpenCode autonomous coding interface on Dell GB10." },
-      { machine: "dell", machineLabel: "Dell GB10", scope: "lan", scopeLabel: "Home Wi-Fi", name: "OpenCode Web UI (Home Wi-Fi)", url: "http://192.168.4.37:4096", desc: "Direct home-Wi-Fi access to the Dell OpenCode coding web interface." },
-      { machine: "dell", machineLabel: "Dell GB10", scope: "lan", scopeLabel: "Home Wi-Fi", name: "GB10 OpenCode Model Switcher (Home Wi-Fi)", url: "http://192.168.4.37:8930", desc: "Switch active NVFP4 and GGUF local AI models on the Dell Pro Max GB10." },
-      { machine: "dell", machineLabel: "Dell GB10", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Dell Podcasts Media Server (Public)", url: "https://dell-podcasts.technologyandstuff.com", desc: "Public Cloudflare-exposed Dell podcast media server." },
-      { machine: "dell", machineLabel: "Dell GB10", scope: "lan", scopeLabel: "Home Wi-Fi", name: "Unified Local LLM Router API (Home Wi-Fi)", url: "http://192.168.4.37:8080/v1/models", desc: "OpenAI-compatible endpoint serving Qwen 122B, DeepSeek 32B, Dual Team, and Qwen 3.8 27B." },
+      { machine: "dell", machineLabel: "Dell GB10", scope: "lan", scopeLabel: "Home Wi-Fi", name: "OpenCode Web UI (Home Wi-Fi / LAN)", url: "http://192.168.4.37:4096", desc: "Direct home-Wi-Fi access to the Dell OpenCode coding web interface." },
+      { machine: "dell", machineLabel: "Dell GB10", scope: "lan", scopeLabel: "Home Wi-Fi", name: "GB10 OpenCode Model Switcher (Home Wi-Fi / LAN)", url: "http://192.168.4.37:8930", desc: "Switch active NVFP4 and GGUF local AI models on the Dell Pro Max GB10." },
+      { machine: "dell", machineLabel: "Dell GB10", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Dell Podcasts Media Server (Public)", url: "https://dell-podcasts.technologyandstuff.com", desc: "Public Cloudflare-exposed Dell podcast media server (origin on port 8770)." },
+      { machine: "dell", machineLabel: "Dell GB10", scope: "lan", scopeLabel: "Home Wi-Fi", name: "Unified Local LLM Router API (Home Wi-Fi / LAN)", url: "http://192.168.4.37:8080/v1/models", desc: "OpenAI-compatible endpoint serving Qwen 122B, DeepSeek 32B, Dual Team, and Qwen 3.8 27B." },
 
-      { machine: "macmini", machineLabel: "Mac Mini", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Generator Main Website (Public)", url: "https://generator.technologyandstuff.com", desc: "Primary public Generator knowledge portal, cited reports, podcasts, and 3D viewers." },
-      { machine: "macmini", machineLabel: "Mac Mini", scope: "lan", scopeLabel: "Home Wi-Fi", name: "Generator Server (Home Wi-Fi)", url: "http://192.168.4.44:8766", desc: "Direct home-Wi-Fi access to the Mac Mini Generator server." },
+      { machine: "macmini", machineLabel: "Mac Mini", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Generator Main Website (Public Domain)", url: "https://generator.technologyandstuff.com", desc: "Primary public Generator knowledge portal, cited reports, podcasts, and 3D viewers." },
+      { machine: "macmini", machineLabel: "Mac Mini", scope: "lan", scopeLabel: "Home Wi-Fi", name: "Generator Server (Home Wi-Fi / Local)", url: "http://192.168.4.44:8766", macUrl: "http://127.0.0.1:8766", desc: "Direct home-network or local access to the Mac Mini Generator server." },
       { machine: "macmini", machineLabel: "Mac Mini", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Mac Mini AI Telemetry Dashboard (Remote)", url: "https://dashboard.technologyandstuff.com", desc: "Public Cloudflare tunnel for the Mac Mini CPU, memory, and AI service dashboard." },
-      { machine: "macmini", machineLabel: "Mac Mini", scope: "lan", scopeLabel: "Home Wi-Fi", name: "Mac Mini AI Telemetry Dashboard (Home Wi-Fi)", url: "http://192.168.4.44:8920", desc: "Direct home-Wi-Fi view of the Mac Mini AI Telemetry Dashboard." },
+      { machine: "macmini", machineLabel: "Mac Mini", scope: "lan", scopeLabel: "Home Wi-Fi", name: "Mac Mini AI Telemetry Dashboard (Home Wi-Fi / Local)", url: "http://192.168.4.44:8920", macUrl: "http://127.0.0.1:8920", desc: "Direct home-Wi-Fi or local view of the Mac Mini AI Telemetry Dashboard." },
+      { machine: "macmini", machineLabel: "Mac Mini", scope: "lan", scopeLabel: "Home Wi-Fi", name: "Command Craft CLI Tutorial (Home Wi-Fi / Local)", url: "http://192.168.4.44:8840", macUrl: "http://127.0.0.1:8840", desc: "Local tutorial server streaming directly from Mac Mini's 2 TB drive." },
       { machine: "macmini", machineLabel: "Mac Mini", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Podcasts Portal (Public)", url: "https://podcasts.technologyandstuff.com", desc: "Public podcasts portal hosted on Mac Mini." },
-      { machine: "macmini", machineLabel: "Mac Mini", scope: "lan", scopeLabel: "Home Wi-Fi", name: "Command Craft CLI Tutorial (Home Wi-Fi)", url: "http://192.168.4.44:8840", desc: "Local tutorial server streaming directly from Mac Mini's 2 TB drive on home Wi-Fi." },
       { machine: "macmini", machineLabel: "Mac Mini", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Primary Domain Alias (Public)", url: "https://vmaguire.com", desc: "Alternate public Cloudflare HTTPS domain routing straight to Mac Mini Generator." }
     ];
+
+    let SITES = DEFAULT_SITES;
+    try {
+      const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      if (cached && Array.isArray(cached.sites) && cached.sites.length > 0) {
+        SITES = cached.sites;
+      }
+    } catch {}
 
     let scopeFilter = "all";
     let machineFilter = "all";
     const statusBanner = document.getElementById("status-banner");
+    const syncStatusEl = document.getElementById("sync-status");
     const installCard = document.getElementById("install-card");
 
     const isStandalone = window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
-    if (isStandalone || localStorage.getItem("vince_install_dismissed") === "1") {
+    if (IS_MAC_BUNDLE || isStandalone || localStorage.getItem("vince_install_dismissed") === "1") {
       installCard.hidden = true;
     }
     document.getElementById("dismiss-install").addEventListener("click", () => {
       installCard.hidden = true;
       localStorage.setItem("vince_install_dismissed", "1");
     });
+
+    function resolvedUrl(item) {
+      return IS_MAC_BUNDLE && item.macUrl ? item.macUrl : item.url;
+    }
 
     const machineControllers = ["github", "dell", "macmini"].map((machineKey) => {
       const sel = document.getElementById(`select-${machineKey}`);
@@ -756,46 +810,56 @@
       let currentItems = [];
 
       function populate() {
+        const prevName = (currentItems[Number(sel.value)] || {}).name;
         currentItems = SITES.filter((s) => s.machine === machineKey && (scopeFilter === "all" || s.scope === "anywhere"));
         sel.innerHTML = "";
+        let nextIdx = 0;
         currentItems.forEach((item, i) => {
           const opt = document.createElement("option");
           opt.value = String(i);
           opt.textContent = item.name;
+          if (item.name === prevName) nextIdx = i;
           sel.appendChild(opt);
         });
+        sel.value = String(nextIdx);
         syncPreview();
       }
 
       function syncPreview() {
         const item = currentItems[Number(sel.value)] || currentItems[0];
         if (!item) return;
+        const href = resolvedUrl(item);
         scopeChip.textContent = item.scopeLabel;
         scopeChip.className = `scope-chip ${item.scope === "anywhere" ? "anywhere" : "lan"}`;
-        linkEl.href = item.url;
-        linkEl.textContent = item.url;
+        linkEl.href = href;
+        linkEl.textContent = href;
         descEl.textContent = item.desc;
-        openEl.href = item.url;
+        openEl.href = href;
       }
 
       sel.addEventListener("change", syncPreview);
       copyEl.addEventListener("click", async () => {
         const item = currentItems[Number(sel.value)] || currentItems[0];
         if (!item) return;
+        const href = resolvedUrl(item);
         try {
-          await navigator.clipboard.writeText(item.url);
+          await navigator.clipboard.writeText(href);
           statusBanner.textContent = `Copied URL for "${item.name}".`;
         } catch {
-          statusBanner.textContent = `${item.name}: ${item.url}`;
+          statusBanner.textContent = `${item.name}: ${href}`;
         }
       });
 
-      populate();
       return { populate };
     });
 
     const searchBox = document.getElementById("search-box");
     const tbody = document.getElementById("directory-body");
+
+    function renderAll() {
+      machineControllers.forEach((c) => c.populate());
+      renderTable();
+    }
 
     function renderTable() {
       const q = (searchBox.value || "").trim().toLowerCase();
@@ -804,15 +868,17 @@
         if (scopeFilter === "anywhere" && s.scope !== "anywhere") return false;
         if (machineFilter !== "all" && s.machine !== machineFilter) return false;
         if (!q) return true;
+        const href = resolvedUrl(s);
         return (
           s.name.toLowerCase().includes(q) ||
-          s.url.toLowerCase().includes(q) ||
+          href.toLowerCase().includes(q) ||
           s.desc.toLowerCase().includes(q) ||
           s.machineLabel.toLowerCase().includes(q)
         );
       });
 
       filtered.forEach((s) => {
+        const href = resolvedUrl(s);
         const tr = document.createElement("tr");
         const th = document.createElement("th");
         th.textContent = s.name;
@@ -823,10 +889,10 @@
         const tdUrl = document.createElement("td");
         const a = document.createElement("a");
         a.className = "table-url";
-        a.href = s.url;
+        a.href = href;
         a.target = "_blank";
         a.rel = "noopener";
-        a.textContent = s.url;
+        a.textContent = href;
         tdUrl.appendChild(a);
 
         const tdDesc = document.createElement("td");
@@ -837,12 +903,32 @@
       });
     }
 
+    async function syncFromCloud(manual) {
+      const targetUrl = IS_MAC_BUNDLE ? `${CLOUD_CATALOG_URL}?t=${Date.now()}` : `./sites.json?t=${Date.now()}`;
+      try {
+        const resp = await fetch(targetUrl, { cache: "no-store" });
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const data = await resp.json();
+        if (data && Array.isArray(data.sites) && data.sites.length > 0) {
+          SITES = data.sites;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          syncStatusEl.innerHTML = `Synced • <strong>${SITES.length} sites</strong>`;
+          renderAll();
+          if (manual) statusBanner.textContent = `Live cloud catalog synced (${SITES.length} sites, v${data.version || "latest"}).`;
+        }
+      } catch {
+        syncStatusEl.innerHTML = `Offline Cache • <strong>${SITES.length} sites</strong>`;
+        if (manual) statusBanner.textContent = `Using offline cached catalog (${SITES.length} sites).`;
+      }
+    }
+
+    document.getElementById("btn-sync-now").addEventListener("click", () => syncFromCloud(true));
+
     document.querySelectorAll(".mode-btn[data-scope]").forEach((btn) => {
       btn.addEventListener("click", () => {
         scopeFilter = btn.dataset.scope;
         document.querySelectorAll(".mode-btn[data-scope]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-        machineControllers.forEach((c) => c.populate());
-        renderTable();
+        renderAll();
       });
     });
 
@@ -855,9 +941,10 @@
     });
 
     searchBox.addEventListener("input", renderTable);
-    renderTable();
+    renderAll();
+    syncFromCloud(false);
 
-    if ("serviceWorker" in navigator) {
+    if (!IS_MAC_BUNDLE && "serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
