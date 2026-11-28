@@ -1,6 +1,6 @@
 {
-  "version": "2026-11-27.2",
-  "updated": "2026-11-27T19:16:00-05:00",
+  "version": "2026-11-27.3",
+  "updated": "2026-11-27T19:51:00-05:00",
   "sites": [
     {
       "machine": "github",
@@ -66,6 +66,33 @@
       "desc": "Full GitHub Free ($0.00/mo) repository list, private repos, GitHub Pages builds, and v2.0 Releases."
     },
     {
+      "machine": "github",
+      "machineLabel": "GitHub",
+      "scope": "anywhere",
+      "scopeLabel": "Anywhere (HTTPS)",
+      "name": "Antigravity Remote Control (Google Auth)",
+      "url": "https://antigravity.google",
+      "desc": "Official Google-authenticated remote control for driving your Mac Mini and Dell GB10 Antigravity harnesses from any phone or browser."
+    },
+    {
+      "machine": "dell",
+      "machineLabel": "Dell GB10",
+      "scope": "lan",
+      "scopeLabel": "Home Wi-Fi",
+      "name": "GB10 OpenCode Model Switcher (LLM Selector)",
+      "url": "http://192.168.4.37:8930",
+      "desc": "LLM Model Selector — unload models, pick LM Studio or NVFP4 Studio models, and launch OpenCode on Dell GB10."
+    },
+    {
+      "machine": "dell",
+      "machineLabel": "Dell GB10",
+      "scope": "lan",
+      "scopeLabel": "Home Wi-Fi",
+      "name": "Dual NVFP4 AI Studio (122B + 32B)",
+      "url": "http://192.168.4.37:8080",
+      "desc": "Real-time streaming Web Studio for Qwen 3.5 122B NVFP4, DeepSeek-R1 32B NVFP4, and Dual Team on Dell GB10."
+    },
+    {
       "machine": "dell",
       "machineLabel": "Dell GB10",
       "scope": "anywhere",
@@ -122,29 +149,11 @@
     {
       "machine": "dell",
       "machineLabel": "Dell GB10",
-      "scope": "lan",
-      "scopeLabel": "Home Wi-Fi",
-      "name": "GB10 OpenCode Model Switcher (Home Wi-Fi / LAN)",
-      "url": "http://192.168.4.37:8930",
-      "desc": "Switch active NVFP4 and GGUF local AI models on the Dell Pro Max GB10."
-    },
-    {
-      "machine": "dell",
-      "machineLabel": "Dell GB10",
       "scope": "anywhere",
       "scopeLabel": "Anywhere (HTTPS)",
       "name": "Dell Podcasts Media Server (Public)",
       "url": "https://dell-podcasts.technologyandstuff.com",
       "desc": "Public Cloudflare-exposed Dell podcast media server (origin on port 8770)."
-    },
-    {
-      "machine": "dell",
-      "machineLabel": "Dell GB10",
-      "scope": "lan",
-      "scopeLabel": "Home Wi-Fi",
-      "name": "Unified Local LLM Router API (Home Wi-Fi / LAN)",
-      "url": "http://192.168.4.37:8080/v1/models",
-      "desc": "OpenAI-compatible endpoint serving Qwen 122B, DeepSeek 32B, Dual Team, and Qwen 3.8 27B."
     },
     {
       "machine": "macmini",
