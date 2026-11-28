@@ -1,4 +1,4 @@
-const CACHE_NAME = "vince-sites-v2";
+const CACHE_NAME = "vince-sites-v3";
 const PRECACHE = [
   "./",
   "./index.html",

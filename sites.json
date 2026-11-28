@@ -1,6 +1,6 @@
 {
-  "version": "2026-11-27.3",
-  "updated": "2026-11-27T19:51:00-05:00",
+  "version": "2026-11-27.4",
+  "updated": "2026-11-27T22:40:00-05:00",
   "sites": [
     {
       "machine": "github",
@@ -77,20 +77,83 @@
     {
       "machine": "dell",
       "machineLabel": "Dell GB10",
-      "scope": "lan",
-      "scopeLabel": "Home Wi-Fi",
-      "name": "GB10 OpenCode Model Switcher (LLM Selector)",
-      "url": "http://192.168.4.37:8930",
-      "desc": "LLM Model Selector — unload models, pick LM Studio or NVFP4 Studio models, and launch OpenCode on Dell GB10."
+      "scope": "anywhere",
+      "scopeLabel": "Anywhere (HTTPS)",
+      "name": "GB10 Model Switcher — Stop & Load Models (Remote Google Auth)",
+      "url": "https://dell-telemetry.technologyandstuff.com/switcher/",
+      "desc": "Stop/unload running models, select any LM Studio or NVFP4 model to load, and launch OpenCode remotely via Cloudflare Google Auth."
     },
     {
       "machine": "dell",
       "machineLabel": "Dell GB10",
       "scope": "lan",
       "scopeLabel": "Home Wi-Fi",
-      "name": "Dual NVFP4 AI Studio (122B + 32B)",
+      "name": "GB10 Model Switcher — Stop & Load Models (Home Wi-Fi / LAN)",
+      "url": "http://192.168.4.37:8930",
+      "desc": "Direct home-Wi-Fi access to stop/unload running models, load your selected LLM, and launch OpenCode on Dell GB10."
+    },
+    {
+      "machine": "dell",
+      "machineLabel": "Dell GB10",
+      "scope": "anywhere",
+      "scopeLabel": "Anywhere (HTTPS)",
+      "name": "Unified LLM Router & AI Studio (Remote Google Auth)",
+      "url": "https://dell-qwen.technologyandstuff.com",
+      "desc": "Cloudflare Google Auth remote access to the Dell GB10 Unified LLM Router & Dual-Model AI Studio."
+    },
+    {
+      "machine": "dell",
+      "machineLabel": "Dell GB10",
+      "scope": "lan",
+      "scopeLabel": "Home Wi-Fi",
+      "name": "Unified LLM Router & AI Studio (Home Wi-Fi / LAN)",
       "url": "http://192.168.4.37:8080",
-      "desc": "Real-time streaming Web Studio for Qwen 3.5 122B NVFP4, DeepSeek-R1 32B NVFP4, and Dual Team on Dell GB10."
+      "desc": "Direct home-Wi-Fi streaming Web Studio & Unified Router for Qwen 3.5 122B, DeepSeek-R1 32B, Qwen 3.8 27B, and Dual Team."
+    },
+    {
+      "machine": "dell",
+      "machineLabel": "Dell GB10",
+      "scope": "anywhere",
+      "scopeLabel": "Anywhere (HTTPS)",
+      "name": "OpenCode Web UI (Remote Google Auth)",
+      "url": "https://dell.technologyandstuff.com",
+      "desc": "Cloudflare Google Auth remote OpenCode autonomous coding interface on Dell GB10."
+    },
+    {
+      "machine": "dell",
+      "machineLabel": "Dell GB10",
+      "scope": "lan",
+      "scopeLabel": "Home Wi-Fi",
+      "name": "OpenCode Web UI (Home Wi-Fi / LAN)",
+      "url": "http://192.168.4.37:4096",
+      "desc": "Direct home-Wi-Fi access to the Dell OpenCode coding web interface."
+    },
+    {
+      "machine": "dell",
+      "machineLabel": "Dell GB10",
+      "scope": "anywhere",
+      "scopeLabel": "Anywhere (HTTPS)",
+      "name": "Gemma 4 / Alternate AI Studio (Remote Google Auth)",
+      "url": "https://dell-gemma4.technologyandstuff.com",
+      "desc": "Cloudflare Google Auth remote AI Studio endpoint routed through the Gemma 4 / Ollama-compatible proxy."
+    },
+    {
+      "machine": "dell",
+      "machineLabel": "Dell GB10",
+      "scope": "anywhere",
+      "scopeLabel": "Anywhere (HTTPS)",
+      "name": "Dell GB10 Telemetry Deck (Remote Google Auth)",
+      "url": "https://dell-telemetry.technologyandstuff.com",
+      "desc": "Cloudflare Google Auth protected remote view of the Dell GB10 GPU & LLM Telemetry Deck."
+    },
+    {
+      "machine": "dell",
+      "machineLabel": "Dell GB10",
+      "scope": "lan",
+      "scopeLabel": "Home Wi-Fi",
+      "name": "Dell GB10 Telemetry Deck (Home Wi-Fi / LAN)",
+      "url": "http://192.168.4.37:8920",
+      "desc": "Live GPU, unified memory, temperature, CPU, and local LLM telemetry on home Wi-Fi."
     },
     {
       "machine": "dell",
@@ -109,42 +172,6 @@
       "name": "Dell Generator Site (Home Wi-Fi / LAN)",
       "url": "http://192.168.4.37:8766",
       "desc": "Direct fast home-network connection to the Dell-hosted Generator catalog."
-    },
-    {
-      "machine": "dell",
-      "machineLabel": "Dell GB10",
-      "scope": "anywhere",
-      "scopeLabel": "Anywhere (HTTPS)",
-      "name": "Dell GB10 Telemetry Deck (Remote)",
-      "url": "https://dell-telemetry.technologyandstuff.com",
-      "desc": "Cloudflare Access protected remote view of the Dell GB10 GPU & LLM Telemetry Deck."
-    },
-    {
-      "machine": "dell",
-      "machineLabel": "Dell GB10",
-      "scope": "lan",
-      "scopeLabel": "Home Wi-Fi",
-      "name": "Dell GB10 Telemetry Deck (Home Wi-Fi / LAN)",
-      "url": "http://192.168.4.37:8920",
-      "desc": "Live GPU, unified memory, temperature, CPU, and local LLM telemetry on home Wi-Fi."
-    },
-    {
-      "machine": "dell",
-      "machineLabel": "Dell GB10",
-      "scope": "anywhere",
-      "scopeLabel": "Anywhere (HTTPS)",
-      "name": "OpenCode Web UI (Remote)",
-      "url": "https://dell.technologyandstuff.com",
-      "desc": "Cloudflare Access protected OpenCode autonomous coding interface on Dell GB10."
-    },
-    {
-      "machine": "dell",
-      "machineLabel": "Dell GB10",
-      "scope": "lan",
-      "scopeLabel": "Home Wi-Fi",
-      "name": "OpenCode Web UI (Home Wi-Fi / LAN)",
-      "url": "http://192.168.4.37:4096",
-      "desc": "Direct home-Wi-Fi access to the Dell OpenCode coding web interface."
     },
     {
       "machine": "dell",
