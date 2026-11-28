@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Vince Sites" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <title>Vince Sites — GitHub, Dell GB10 &amp; Mac Mini</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --target-size: 24px;
+      --bg: #070b14;
+      --bg-elev: #0e1627;
+      --card: #111b2e;
+      --card-hi: #16233b;
+      --border: #273756;
+      --gold: #e7be68;
+      --gold-soft: rgba(231, 190, 104, 0.16);
+      --blue: #6aa8ff;
+      --green: #4ed89c;
+      --text: #f5f2e9;
+      --muted: #a9b5cc;
+      --scroll-track: #0b1120;
+      --scroll-thumb: #394d73;
+      accent-color: var(--gold);
+      scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+    }
+
+    @media (pointer: coarse) {
+      :root {
+        --target-size: 44px;
+      }
+    }
+
+    @supports not (scrollbar-color: auto) {
+      .table-wrapper,
+      html {
+        scrollbar-width: auto;
+      }
+      .table-wrapper::-webkit-scrollbar,
+      html::-webkit-scrollbar {
+        width: 12px;
+        height: 12px;
+      }
+      .table-wrapper::-webkit-scrollbar-thumb,
+      html::-webkit-scrollbar-thumb {
+        background: var(--scroll-thumb);
+        border-radius: 999px;
+      }
+      .table-wrapper::-webkit-scrollbar-track,
+      html::-webkit-scrollbar-track {
+        background: var(--scroll-track);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(960px 420px at 15% -8%, rgba(231, 190, 104, 0.12), transparent 60%),
+        radial-gradient(760px 380px at 90% 0%, rgba(106, 168, 255, 0.10), transparent 58%),
+        var(--bg);
+      line-height: 1.5;
+      overflow-wrap: break-word;
+    }
+
+    :where(a) {
+      overflow-wrap: anywhere;
+    }
+
+    :where(button, select, input, [role="button"], .btn) {
+      min-block-size: var(--target-size);
+      min-inline-size: var(--target-size);
+    }
+
+    :where(a:any-link, button, select, input):focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+
+    p, li {
+      text-wrap: pretty;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding:
+        max(18px, env(safe-area-inset-top, 0px))
+        max(16px, env(safe-area-inset-right, 0px))
+        max(36px, env(safe-area-inset-bottom, 0px))
+        max(16px, env(safe-area-inset-left, 0px));
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      margin: 0 0 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      font-size: clamp(1.45rem, 4.5vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .install-card {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(231, 190, 104, 0.48);
+      background: linear-gradient(135deg, rgba(231, 190, 104, 0.14), rgba(17, 27, 46, 0.94));
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .install-card[hidden] {
+      display: none;
+    }
+
+    .install-copy strong {
+      color: var(--gold);
+      display: block;
+      margin-bottom: 2px;
+      font-size: 0.95rem;
+    }
+
+    .install-copy span {
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+
+    .reach-bar {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mode-btn, .filter-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #0c1425;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mode-btn[aria-pressed="true"],
+    .filter-pill[aria-pressed="true"] {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .machines-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .machine-card {
+      background: linear-gradient(180deg, var(--card-hi) 0%, var(--card) 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.36);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .machine-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .machine-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .machine-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid rgba(231, 190, 104, 0.45);
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .select-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .machine-select {
+      width: 100%;
+      max-inline-size: 100%;
+      min-block-size: 48px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #384d75;
+      background: #0b1322;
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .machine-select,
+      .machine-select::picker(select) {
+        appearance: base-select;
+      }
+      .machine-select:hover {
+        border-color: var(--gold);
+      }
+      .machine-select::picker(select) {
+        width: anchor-size(width);
+        max-block-size: 320px;
+        border-radius: 14px;
+        border: 1px solid var(--gold);
+        background: #0d1629;
+        color: var(--text);
+        padding: 6px;
+        box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+      }
+      .machine-select::picker-icon {
+        color: var(--gold);
+      }
+      .machine-select option {
+        padding: 10px 12px;
+        border-radius: 8px;
+        color: var(--text);
+        cursor: pointer;
+      }
+      .machine-select option:hover,
+      .machine-select option:checked {
+        background: #1a2947;
+        color: var(--gold);
+      }
+      .machine-select option::checkmark {
+        color: var(--gold);
+      }
+    }
+
+    .preview-box {
+      background: #0a101d;
+      border: 1px solid #1e2c47;
+      border-radius: 12px;
+      padding: 14px;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .preview-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .scope-chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #12203a;
+    }
+
+    .scope-chip.anywhere {
+      color: var(--green);
+      border-color: rgba(78, 216, 156, 0.45);
+    }
+
+    .scope-chip.lan {
+      color: var(--gold);
+      border-color: rgba(231, 190, 104, 0.45);
+    }
+
+    .preview-url {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .preview-desc {
+      margin: 6px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 46px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      border: 1px solid #354a73;
+      background: #17243f;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      flex: 1 1 auto;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #f0c975, #cf9d3d);
+      border-color: #f4d38a;
+      color: #080d18;
+    }
+
+    .directory-section {
+      margin-top: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.34);
+    }
+
+    .dir-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .dir-toolbar h2 {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      font-size: 1.24rem;
+    }
+
+    .dir-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .search-input {
+      flex: 1 1 220px;
+      min-block-size: 44px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0a101d;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .status-banner {
+      margin: 0 0 10px;
+      min-height: 1.3em;
+      font-size: 0.85rem;
+      color: var(--green);
+    }
+
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(560px, 68vh);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #0a111f;
+      container-type: inline-size;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    caption {
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: left;
+      background: #0d1527;
+      border-bottom: 1px solid var(--border);
+    }
+
+    thead th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      padding: 12px 14px;
+      background: #131f37;
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr { --row-bg: #0b1221; }
+    tbody tr:nth-child(even) { --row-bg: #0e172a; }
+
+    tbody th,
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #1a2742;
+      background: var(--row-bg);
+      vertical-align: top;
+    }
+
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      font-weight: 700;
+      color: var(--text);
+      min-inline-size: 190px;
+    }
+
+    .table-url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    @container (width < 680px) {
+      table, thead, tbody, tr, th, td {
+        display: block;
+      }
+      thead {
+        display: none;
+      }
+      tr {
+        margin: 10px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 2;
+        background: #14223d;
+        border-bottom: 1px solid var(--border);
+      }
+      table {
+        --label-2: "Machine / Access";
+        --label-3: "URL";
+        --label-4: "Description";
+      }
+      td:nth-child(2)::before {
+        content: var(--label-2) ": ";
+        font-weight: 700;
+        color: var(--gold);
+      }
+      td:nth-child(3)::before {
+        content: var(--label-3) ": ";
+        font-weight: 700;
+        color: var(--gold);
+        display: block;
+      }
+      td:nth-child(4)::before {
+        content: var(--label-4) ": ";
+        font-weight: 700;
+        color: var(--gold);
+      }
+    }
+
+    @media (forced-colors: active) {
+      .btn,
+      .machine-select,
+      .mode-btn,
+      .filter-pill {
+        border: 1px solid ButtonText;
+      }
+      .btn.primary {
+        border: 2px solid Highlight;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Vince Maguire • Mobile Fleet Portal</p>
+        <h1>Vince Site Launcher</h1>
+        <p class="subtitle">Reach your GitHub Pages websites, Dell Pro Max GB10, and Mac Mini from your iPhone.</p>
+      </div>
+    </header>
+
+    <aside id="install-card" class="install-card" aria-label="Install on iPhone Home Screen">
+      <div class="install-copy">
+        <strong>Save as a Full-Screen iPhone App:</strong>
+        <span>In Safari, tap the <strong>Share</strong> icon (square with upward arrow) and choose <strong>Add to Home Screen</strong>.</span>
+      </div>
+      <button type="button" id="dismiss-install" class="mode-btn">Dismiss</button>
+    </aside>
+
+    <div class="reach-bar">
+      <div class="pill-group" role="group" aria-label="Network reachability">
+        <button type="button" class="mode-btn" data-scope="all" aria-pressed="true">All Links (Wi-Fi + Away)</button>
+        <button type="button" class="mode-btn" data-scope="anywhere" aria-pressed="false">Away From Home (HTTPS Only)</button>
+      </div>
+    </div>
+
+    <section class="machines-grid" aria-label="Machine Launchers">
+      <article class="machine-card">
+        <div class="machine-head">
+          <h2 class="machine-title">1. GitHub Cloud</h2>
+          <span class="machine-badge">Anywhere • $0/mo</span>
+        </div>
+        <div>
+          <label class="select-label" for="select-github">Choose a GitHub site</label>
+          <select id="select-github" name="github_site" class="machine-select">
+            <button><selectedcontent></selectedcontent></button>
+          </select>
+        </div>
+        <div class="preview-box">
+          <div>
+            <div class="preview-meta">
+              <span id="scope-github" class="scope-chip anywhere">Anywhere</span>
+            </div>
+            <a id="preview-url-github" class="preview-url" href="#" target="_blank" rel="noopener"></a>
+            <p id="preview-desc-github" class="preview-desc"></p>
+          </div>
+          <div class="card-actions">
+            <a id="open-github" class="btn primary" href="#" target="_blank" rel="noopener">Open Site</a>
+            <button type="button" class="btn" id="copy-github">Copy URL</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="machine-card">
+        <div class="machine-head">
+          <h2 class="machine-title">2. Dell Pro Max GB10</h2>
+          <span class="machine-badge">192.168.4.37</span>
+        </div>
+        <div>
+          <label class="select-label" for="select-dell">Choose a Dell service or tunnel</label>
+          <select id="select-dell" name="dell_site" class="machine-select">
+            <button><selectedcontent></selectedcontent></button>
+          </select>
+        </div>
+        <div class="preview-box">
+          <div>
+            <div class="preview-meta">
+              <span id="scope-dell" class="scope-chip"></span>
+            </div>
+            <a id="preview-url-dell" class="preview-url" href="#" target="_blank" rel="noopener"></a>
+            <p id="preview-desc-dell" class="preview-desc"></p>
+          </div>
+          <div class="card-actions">
+            <a id="open-dell" class="btn primary" href="#" target="_blank" rel="noopener">Open Site</a>
+            <button type="button" class="btn" id="copy-dell">Copy URL</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="machine-card">
+        <div class="machine-head">
+          <h2 class="machine-title">3. Mac Mini (Caprica)</h2>
+          <span class="machine-badge">192.168.4.44</span>
+        </div>
+        <div>
+          <label class="select-label" for="select-macmini">Choose a Mac Mini site or tool</label>
+          <select id="select-macmini" name="macmini_site" class="machine-select">
+            <button><selectedcontent></selectedcontent></button>
+          </select>
+        </div>
+        <div class="preview-box">
+          <div>
+            <div class="preview-meta">
+              <span id="scope-macmini" class="scope-chip"></span>
+            </div>
+            <a id="preview-url-macmini" class="preview-url" href="#" target="_blank" rel="noopener"></a>
+            <p id="preview-desc-macmini" class="preview-desc"></p>
+          </div>
+          <div class="card-actions">
+            <a id="open-macmini" class="btn primary" href="#" target="_blank" rel="noopener">Open Site</a>
+            <button type="button" class="btn" id="copy-macmini">Copy URL</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="directory-section" aria-labelledby="dir-heading">
+      <div class="dir-toolbar">
+        <h2 id="dir-heading">All Mobile-Reachable Sites</h2>
+        <div class="dir-controls">
+          <div class="pill-group" role="group" aria-label="Filter by machine">
+            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-filter="github" aria-pressed="false">GitHub</button>
+            <button type="button" class="filter-pill" data-filter="dell" aria-pressed="false">Dell GB10</button>
+            <button type="button" class="filter-pill" data-filter="macmini" aria-pressed="false">Mac Mini</button>
+          </div>
+          <input id="search-box" class="search-input" type="search" placeholder="Filter by name, URL, or description..." aria-label="Search sites" />
+        </div>
+      </div>
+
+      <p id="status-banner" class="status-banner" role="status" aria-live="polite"></p>
+
+      <div tabindex="0" role="region" aria-labelledby="dir-caption" class="table-wrapper">
+        <table>
+          <caption id="dir-caption">Tap any link to open it in Safari, or add this page to your iPhone Home Screen.</caption>
+          <thead>
+            <tr>
+              <th>Site Name</th>
+              <th>Machine / Access</th>
+              <th>URL</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody id="directory-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const SITES = [
+      { machine: "github", machineLabel: "GitHub", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Attention Is All You Need — Prof. Marcus V2", url: "https://vmaguireme-droid.github.io/attention-is-all-you-need-3d-lecture/", desc: "Version 2 1080p Transformer classroom broadcast (7 seamless Acts, 9 animated diagrams, zero within-Act cuts)." },
+      { machine: "github", machineLabel: "GitHub", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Command Craft — macOS & Ubuntu CLI Tutorial", url: "https://vmaguireme-droid.github.io/command-craft-cli-tutorial/", desc: "Six-chapter macOS & Ubuntu CLI tutorial series with timestamped video lessons and captions." },
+      { machine: "github", machineLabel: "GitHub", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Burg Hohenzollern — 3D Walking Tour", url: "https://vmaguireme-droid.github.io/burg-hohenzollern-3d-tour/", desc: "Narrated 3D walking tour and cinematic exploration of Burg Hohenzollern castle." },
+      { machine: "github", machineLabel: "GitHub", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Neuschwanstein Castle — 3D Interior Tour", url: "https://vmaguireme-droid.github.io/neuschwanstein-3d-tour/", desc: "Cinematic 3D Schloss Neuschwanstein castle and narrated photorealistic interior walking tour." },
+      { machine: "github", machineLabel: "GitHub", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Vince's NotebookLM Podcast Feed", url: "https://vmaguireme-droid.github.io/vinces-notebooklm-feed/", desc: "Automated public podcast RSS feed and episode archive for NotebookLM Audio Overviews." },
+      { machine: "github", machineLabel: "GitHub", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "GitHub Account & All Repositories", url: "https://github.com/vmaguireme-droid?tab=repositories", desc: "Full GitHub Free ($0.00/mo) repository list, private repos, and v2.0 Releases." },
+
+      { machine: "dell", machineLabel: "Dell GB10", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Dell Generator Site (Public Domain)", url: "https://dell.vmaguire.com", desc: "Public Cloudflare Tunnel mirror for the Dell Generator research library and 3D viewer hub." },
+      { machine: "dell", machineLabel: "Dell GB10", scope: "lan", scopeLabel: "Home Wi-Fi", name: "Dell Generator Site (Home Wi-Fi)", url: "http://192.168.4.37:8766", desc: "Direct fast home-network connection to the Dell-hosted Generator catalog." },
+      { machine: "dell", machineLabel: "Dell GB10", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Dell GB10 Telemetry Deck (Remote)", url: "https://dell-telemetry.technologyandstuff.com", desc: "Cloudflare Access protected remote view of the Dell GB10 GPU & LLM Telemetry Deck." },
+      { machine: "dell", machineLabel: "Dell GB10", scope: "lan", scopeLabel: "Home Wi-Fi", name: "Dell GB10 Telemetry Deck (Home Wi-Fi)", url: "http://192.168.4.37:8920", desc: "Live GPU, unified memory, temperature, CPU, and local LLM telemetry on home Wi-Fi." },
+      { machine: "dell", machineLabel: "Dell GB10", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "OpenCode Web UI (Remote)", url: "https://dell.technologyandstuff.com", desc: "Cloudflare Access protected OpenCode autonomous coding interface on Dell GB10." },
+      { machine: "dell", machineLabel: "Dell GB10", scope: "lan", scopeLabel: "Home Wi-Fi", name: "OpenCode Web UI (Home Wi-Fi)", url: "http://192.168.4.37:4096", desc: "Direct home-Wi-Fi access to the Dell OpenCode coding web interface." },
+      { machine: "dell", machineLabel: "Dell GB10", scope: "lan", scopeLabel: "Home Wi-Fi", name: "GB10 OpenCode Model Switcher (Home Wi-Fi)", url: "http://192.168.4.37:8930", desc: "Switch active NVFP4 and GGUF local AI models on the Dell Pro Max GB10." },
+      { machine: "dell", machineLabel: "Dell GB10", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Dell Podcasts Media Server (Public)", url: "https://dell-podcasts.technologyandstuff.com", desc: "Public Cloudflare-exposed Dell podcast media server." },
+      { machine: "dell", machineLabel: "Dell GB10", scope: "lan", scopeLabel: "Home Wi-Fi", name: "Unified Local LLM Router API (Home Wi-Fi)", url: "http://192.168.4.37:8080/v1/models", desc: "OpenAI-compatible endpoint serving Qwen 122B, DeepSeek 32B, Dual Team, and Qwen 3.8 27B." },
+
+      { machine: "macmini", machineLabel: "Mac Mini", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Generator Main Website (Public)", url: "https://generator.technologyandstuff.com", desc: "Primary public Generator knowledge portal, cited reports, podcasts, and 3D viewers." },
+      { machine: "macmini", machineLabel: "Mac Mini", scope: "lan", scopeLabel: "Home Wi-Fi", name: "Generator Server (Home Wi-Fi)", url: "http://192.168.4.44:8766", desc: "Direct home-Wi-Fi access to the Mac Mini Generator server." },
+      { machine: "macmini", machineLabel: "Mac Mini", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Mac Mini AI Telemetry Dashboard (Remote)", url: "https://dashboard.technologyandstuff.com", desc: "Public Cloudflare tunnel for the Mac Mini CPU, memory, and AI service dashboard." },
+      { machine: "macmini", machineLabel: "Mac Mini", scope: "lan", scopeLabel: "Home Wi-Fi", name: "Mac Mini AI Telemetry Dashboard (Home Wi-Fi)", url: "http://192.168.4.44:8920", desc: "Direct home-Wi-Fi view of the Mac Mini AI Telemetry Dashboard." },
+      { machine: "macmini", machineLabel: "Mac Mini", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Podcasts Portal (Public)", url: "https://podcasts.technologyandstuff.com", desc: "Public podcasts portal hosted on Mac Mini." },
+      { machine: "macmini", machineLabel: "Mac Mini", scope: "lan", scopeLabel: "Home Wi-Fi", name: "Command Craft CLI Tutorial (Home Wi-Fi)", url: "http://192.168.4.44:8840", desc: "Local tutorial server streaming directly from Mac Mini's 2 TB drive on home Wi-Fi." },
+      { machine: "macmini", machineLabel: "Mac Mini", scope: "anywhere", scopeLabel: "Anywhere (HTTPS)", name: "Primary Domain Alias (Public)", url: "https://vmaguire.com", desc: "Alternate public Cloudflare HTTPS domain routing straight to Mac Mini Generator." }
+    ];
+
+    let scopeFilter = "all";
+    let machineFilter = "all";
+    const statusBanner = document.getElementById("status-banner");
+    const installCard = document.getElementById("install-card");
+
+    const isStandalone = window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
+    if (isStandalone || localStorage.getItem("vince_install_dismissed") === "1") {
+      installCard.hidden = true;
+    }
+    document.getElementById("dismiss-install").addEventListener("click", () => {
+      installCard.hidden = true;
+      localStorage.setItem("vince_install_dismissed", "1");
+    });
+
+    const machineControllers = ["github", "dell", "macmini"].map((machineKey) => {
+      const sel = document.getElementById(`select-${machineKey}`);
+      const scopeChip = document.getElementById(`scope-${machineKey}`);
+      const linkEl = document.getElementById(`preview-url-${machineKey}`);
+      const descEl = document.getElementById(`preview-desc-${machineKey}`);
+      const openEl = document.getElementById(`open-${machineKey}`);
+      const copyEl = document.getElementById(`copy-${machineKey}`);
+      let currentItems = [];
+
+      function populate() {
+        currentItems = SITES.filter((s) => s.machine === machineKey && (scopeFilter === "all" || s.scope === "anywhere"));
+        sel.innerHTML = "";
+        currentItems.forEach((item, i) => {
+          const opt = document.createElement("option");
+          opt.value = String(i);
+          opt.textContent = item.name;
+          sel.appendChild(opt);
+        });
+        syncPreview();
+      }
+
+      function syncPreview() {
+        const item = currentItems[Number(sel.value)] || currentItems[0];
+        if (!item) return;
+        scopeChip.textContent = item.scopeLabel;
+        scopeChip.className = `scope-chip ${item.scope === "anywhere" ? "anywhere" : "lan"}`;
+        linkEl.href = item.url;
+        linkEl.textContent = item.url;
+        descEl.textContent = item.desc;
+        openEl.href = item.url;
+      }
+
+      sel.addEventListener("change", syncPreview);
+      copyEl.addEventListener("click", async () => {
+        const item = currentItems[Number(sel.value)] || currentItems[0];
+        if (!item) return;
+        try {
+          await navigator.clipboard.writeText(item.url);
+          statusBanner.textContent = `Copied URL for "${item.name}".`;
+        } catch {
+          statusBanner.textContent = `${item.name}: ${item.url}`;
+        }
+      });
+
+      populate();
+      return { populate };
+    });
+
+    const searchBox = document.getElementById("search-box");
+    const tbody = document.getElementById("directory-body");
+
+    function renderTable() {
+      const q = (searchBox.value || "").trim().toLowerCase();
+      tbody.innerHTML = "";
+      const filtered = SITES.filter((s) => {
+        if (scopeFilter === "anywhere" && s.scope !== "anywhere") return false;
+        if (machineFilter !== "all" && s.machine !== machineFilter) return false;
+        if (!q) return true;
+        return (
+          s.name.toLowerCase().includes(q) ||
+          s.url.toLowerCase().includes(q) ||
+          s.desc.toLowerCase().includes(q) ||
+          s.machineLabel.toLowerCase().includes(q)
+        );
+      });
+
+      filtered.forEach((s) => {
+        const tr = document.createElement("tr");
+        const th = document.createElement("th");
+        th.textContent = s.name;
+
+        const tdMachine = document.createElement("td");
+        tdMachine.textContent = `${s.machineLabel} • ${s.scopeLabel}`;
+
+        const tdUrl = document.createElement("td");
+        const a = document.createElement("a");
+        a.className = "table-url";
+        a.href = s.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = s.url;
+        tdUrl.appendChild(a);
+
+        const tdDesc = document.createElement("td");
+        tdDesc.textContent = s.desc;
+
+        tr.append(th, tdMachine, tdUrl, tdDesc);
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.querySelectorAll(".mode-btn[data-scope]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        scopeFilter = btn.dataset.scope;
+        document.querySelectorAll(".mode-btn[data-scope]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        machineControllers.forEach((c) => c.populate());
+        renderTable();
+      });
+    });
+
+    document.querySelectorAll(".filter-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        machineFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-pill").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        renderTable();
+      });
+    });
+
+    searchBox.addEventListener("input", renderTable);
+    renderTable();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
